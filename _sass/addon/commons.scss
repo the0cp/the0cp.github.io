@@ -1101,7 +1101,7 @@ search {
   @include pl-pr(0);
 
   > .container {
-    min-height: 100vh;
+    min-height: var(--chirpy-layout-height, 100vh);
   }
 }
 
@@ -1457,7 +1457,7 @@ search {
 
 @media all and (min-width: 1400px) {
   #back-to-top {
-    right: calc((100vw - $sidebar-width - 1140px) / 2 + 3rem);
+    right: calc((var(--chirpy-layout-width, 100vw) - $sidebar-width - 1140px) / 2 + 3rem);
   }
 }
 
@@ -1491,7 +1491,7 @@ search {
 
   #back-to-top {
     right: calc(
-      (100vw - $sidebar-width-large - $main-content-max-width) / 2 + 2rem
+      (var(--chirpy-layout-width, 100vw) - $sidebar-width-large - $main-content-max-width) / 2 + 2rem
     );
   }
 

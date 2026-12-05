@@ -186,3 +186,19 @@
     }
   } /* .pagination */
 }
+
+/* Keep the homepage list close to the sidebar. */
+@media all and (min-width: 850px) {
+  #main-wrapper > .container:has(#post-list) {
+    margin-inline-start: 0;
+    padding-inline: 1rem !important;
+
+    > .row.flex-grow-1 {
+      justify-content: flex-start !important;
+    }
+
+    main {
+      padding-inline: 0.75rem !important;
+    }
+  }
+}

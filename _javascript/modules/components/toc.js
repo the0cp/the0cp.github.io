@@ -1,33 +1,28 @@
 import { TocMobile as mobile } from './toc/toc-mobile';
 import { TocDesktop as desktop } from './toc/toc-desktop';
 
-const desktopMode = matchMedia('(min-width: 1200px)');
-
-function refresh(e) {
-  if (e.matches) {
-    if (mobile.popupOpened) {
-      mobile.hidePopup();
-    }
-
-    desktop.refresh();
-  } else {
-    mobile.refresh();
-  }
-}
-
 function init() {
-  if (document.querySelector('main>article[data-toc="true"]') === null) {
+  const panel = document.getElementById('panel-wrapper');
+  if (!panel || !document.querySelector('main>article[data-toc="true"]')) {
     return;
   }
 
-  // Avoid create multiple instances of Tocbot. Ref: <https://github.com/tscanlin/tocbot/issues/203>
-  if (desktopMode.matches) {
-    desktop.init();
-  } else {
-    mobile.init();
-  }
+  // The panel's visibility already reflects the active layout breakpoints.
+  let isDesktop = panel.getClientRects().length > 0;
+  (isDesktop ? desktop : mobile).init();
 
-  desktopMode.onchange = refresh;
+  new ResizeObserver(() => {
+    const panelVisible = panel.getClientRects().length > 0;
+    if (panelVisible === isDesktop) {
+      return;
+    }
+
+    isDesktop = panelVisible;
+    if (isDesktop && mobile.popupOpened) {
+      mobile.hidePopup();
+    }
+    (isDesktop ? desktop : mobile).refresh();
+  }).observe(panel);
 }
 
 export { init as initToc };

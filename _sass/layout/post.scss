@@ -487,7 +487,7 @@ header {
 
   #toc-popup-content {
     overflow: auto;
-    max-height: calc(100vh - 4 * $topbar-height);
+    max-height: calc(var(--chirpy-layout-height, 100vh) - 4 * $topbar-height);
     font-family: $font-family-heading;
     margin-bottom: -$curtain-height;
   }

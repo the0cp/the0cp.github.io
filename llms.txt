@@ -10,6 +10,7 @@ sitemap: false
 
 - [About]({{ '/about/' | absolute_url }})
 - [Article archive]({{ '/archives/' | absolute_url }})
+- [Projects]({{ '/projects/' | absolute_url }})
 - [Categories]({{ '/categories/' | absolute_url }})
 - [Atom feed]({{ '/feed.xml' | absolute_url }})
 - [Sitemap]({{ '/sitemap.xml' | absolute_url }})

@@ -1,0 +1,48 @@
+- id: synth-corruption
+  name: Synth Corruption
+  category: JavaScript · Browser game
+  description: An arcade shooter with CRT distortion, synth audio, and waves of enemies.
+  cover: /assets/img/projects/synth-corruption.webp
+  alt: The Synth Corruption title screen on a curved CRT grid.
+  play: https://highway-to-shell.github.io/synth-corruption/
+  source: https://github.com/Highway-to-Shell/synth-corruption
+
+- id: cieto
+  name: Cieto
+  category: C · Language and runtime
+  description: A compact C-family scripting language with an embeddable register-based virtual machine.
+  cover: /assets/img/projects/cieto.webp
+  alt: An illustration of a Cieto script beside a register bytecode listing.
+  source: https://github.com/the0cp/cieto
+
+- id: tinyinfer
+  name: tinyinfer
+  category: C++20 · CPU inference
+  description: A lightweight CPU runtime for graph execution and text generation, with memory planning and paged KV caches.
+  cover: /assets/img/projects/tinyinfer.webp
+  alt: An illustration of tinyinfer decoding a sentence one token at a time.
+  source: https://github.com/the0cp/tinyinfer
+
+- id: beatflow
+  name: BeatFlow Skill
+  category: Python · Agent skill
+  description: A composition skill with a Python DSL, structural validation, and deterministic multi-track MIDI export.
+  cover: /assets/img/projects/beatflow.webp
+  alt: An illustration of MIDI chords, bass notes, and velocities in a piano roll.
+  source: https://github.com/the0cp/beatflow-skill
+
+- id: filehttp
+  name: FileHttp-Go
+  category: Go · Networking
+  description: A small HTTP server for uploading and serving validated JSON files, with mutual TLS on the upload endpoint.
+  cover: /assets/img/projects/filehttp.webp
+  alt: An illustration of uploading a JSON file and receiving a 200 OK response.
+  source: https://github.com/the0cp/fileHttp-go
+
+- id: aseprite-auto
+  name: Aseprite Auto
+  category: GitHub Actions · Build automation
+  description: A build workflow that packages upstream Aseprite releases for Windows, Linux, and macOS.
+  cover: /assets/img/projects/aseprite-auto.svg
+  alt: A release build split into Windows, Linux, and macOS jobs above a pixel-art strip.
+  source: https://github.com/the0cp/aseprite-auto

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 336" role="img" aria-labelledby="title description">
+  <title id="title">Aseprite Auto release matrix</title>
+  <desc id="description">An original pixel-art landscape and a build matrix for Windows, Linux, and macOS.</desc>
+  <defs>
+    <linearGradient id="surface" x2="1" y2="1"><stop stop-color="#312242"/><stop offset="1" stop-color="#14162b"/></linearGradient>
+    <pattern id="pixel-grid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M16 0H0v16" fill="none" stroke="#b9a4e7" stroke-opacity=".16"/>
+    </pattern>
+  </defs>
+  <path fill="url(#surface)" d="M0 0h640v336H0z"/>
+  <path fill="url(#pixel-grid)" d="M0 0h640v336H0z"/>
+  <text x="40" y="48" fill="#efe6ff" font-family="sans-serif" font-size="22" font-weight="700">Aseprite Auto</text>
+  <text x="601" y="45" fill="#bdacd4" font-family="monospace" font-size="13" text-anchor="end">RELEASE BUILDS</text>
+  <rect x="40" y="72" width="265" height="224" rx="11" fill="#1b1b34" stroke="#6a5790"/>
+  <rect x="59" y="89" width="228" height="188" rx="4" fill="#252342"/>
+  <g shape-rendering="crispEdges">
+    <path d="M60 193h19v-16h14v-16h15v-15h14v-14h14v12h14v16h14v16h14v16h17v-15h14v-15h14v-10h14v15h14v16h12v15h23v69H60z" fill="#5e547e"/>
+    <path d="M60 224h28v-11h17v-12h35v12h16v12h28v-12h19v-12h43v12h19v11h21v48H60z" fill="#887099"/>
+    <path d="M60 249h48v-9h27v9h29v10h35v-10h26v-9h40v9h21v23H60z" fill="#b78ea2"/>
+    <path d="M210 110h12v-8h23v8h10v27h-9v10h-24v-9h-12z" fill="#f3c4a9"/>
+    <path d="M72 124h5v5h-5zm40-14h5v5h-5zm81 30h5v5h-5zm63 13h5v5h-5z" fill="#d6b9ea"/>
+  </g>
+  <path d="M317 184h31m-9-5 9 5-9 5" fill="none" stroke="#a48ac5" stroke-width="2"/>
+  <rect x="358" y="72" width="242" height="224" rx="11" fill="#212038" stroke="#6a5790"/>
+  <g font-family="monospace" font-size="13" fill="#e1d3ef">
+    <text x="378" y="103">BUILD MATRIX</text>
+    <g fill="#342c4a" stroke="#62537f">
+      <rect x="377" y="121" width="205" height="34" rx="5"/>
+      <rect x="377" y="163" width="205" height="34" rx="5"/>
+      <rect x="377" y="205" width="205" height="34" rx="5"/>
+    </g>
+    <text x="394" y="143">Windows</text><text x="394" y="185">Linux</text><text x="394" y="227">macOS</text>
+    <g fill="#a3d3bd"><text x="546" y="143">ZIP</text><text x="546" y="185">TAR</text><text x="546" y="227">ZIP</text></g>
+    <text x="379" y="271" fill="#b4a0c8">GitHub Actions → Release</text>
+  </g>
+</svg>

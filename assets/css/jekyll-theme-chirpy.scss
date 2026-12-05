@@ -3,4 +3,9 @@
 
 @import 'main.bundle';
 
+{% include origin-type.html %}
+{% if type == 'cors' %}
+  {% include_cached webfonts.css %}
+{% endif %}
+
 /* append your custom style below */

@@ -19,29 +19,48 @@
 {% capture not_found %}<p class="mt-5">{{ site.data.locales[include.lang].search.no_results }}</p>{% endcapture %}
 
 <script>
-  {%- comment -%} Note: dependent library will be loaded in `js-selector.html` {%- endcomment -%}
-  SimpleJekyllSearch({
-    searchInput: document.getElementById('search-input'),
-    resultsContainer: document.getElementById('search-results'),
-    json: '{{ '/assets/js/data/search.json' | relative_url }}',
-    searchResultTemplate: '{{ result_elem | strip_newlines }}',
-    noResultsText: '{{ not_found }}',
-    templateMiddleware: function(prop, value, template) {
-      if (prop === 'categories') {
-        if (value === '') {
-          return `${value}`;
-        } else {
-          return `<div class="me-sm-4"><i class="far fa-folder fa-fw"></i>${value}</div>`;
-        }
+  (() => {
+    const searchInput = document.getElementById('search-input');
+    const resultsWrapper = document.getElementById('search-result-wrapper');
+    let loading = false;
+
+    searchInput.addEventListener('focus', async function loadSearch() {
+      if (loading) {
+        return;
       }
 
-      if (prop === 'tags') {
-        if (value === '') {
-          return `${value}`;
-        } else {
-          return `<div><i class="fa fa-tag fa-fw"></i>${value}</div>`;
+      loading = true;
+      try {
+        const response = await fetch({{ '/assets/js/data/search.json' | relative_url | jsonify }});
+        if (!response.ok) {
+          throw new Error('Search index returned HTTP ' + response.status);
         }
+
+        const search = SimpleJekyllSearch({
+          searchInput,
+          resultsContainer: document.getElementById('search-results'),
+          json: await response.json(),
+          searchResultTemplate: '{{ result_elem | strip_newlines }}',
+          noResultsText: '{{ not_found }}',
+          templateMiddleware(prop, value) {
+            if (prop === 'categories') {
+              return value === '' ? '' : '<div class="me-sm-4"><i class="far fa-folder fa-fw"></i>' + value + '</div>';
+            }
+
+            if (prop === 'tags') {
+              return value === '' ? '' : '<div><i class="fa fa-tag fa-fw"></i>' + value + '</div>';
+            }
+          }
+        });
+
+        searchInput.removeEventListener('focus', loadSearch);
+        if (!resultsWrapper.classList.contains('d-none')) {
+          search.search(searchInput.value);
+        }
+      } catch (error) {
+        loading = false;
+        console.error('Could not load the search index', error);
       }
-    }
-  });
+    });
+  })();
 </script>

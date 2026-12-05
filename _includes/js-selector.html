@@ -100,7 +100,7 @@
   {% for analytics in site.analytics %}
     {% capture str %}{{ analytics }}{% endcapture %}
     {% assign type = str | split: '{' | first %}
-    {% if site.analytics[type].id and site.analytics[type].id != empty %}
+    {% if type != 'google' and site.analytics[type].id and site.analytics[type].id != empty %}
       {% include analytics/{{ type }}.html %}
     {% endif %}
   {% endfor %}

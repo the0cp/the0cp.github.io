@@ -1,0 +1,21 @@
+---
+layout: null
+sitemap: false
+---
+# {{ site.title }}
+
+> {{ site.social.name }}'s engineering blog covers GPU inference, programming language interpreters and software tooling.
+
+## Browse
+
+- [About]({{ '/about/' | absolute_url }})
+- [Article archive]({{ '/archives/' | absolute_url }})
+- [Categories]({{ '/categories/' | absolute_url }})
+- [Atom feed]({{ '/feed.xml' | absolute_url }})
+- [Sitemap]({{ '/sitemap.xml' | absolute_url }})
+
+## Recent articles
+{% assign public_posts = site.posts | where_exp: 'post', 'post.hidden != true and post.sitemap != false' %}
+{% for post in public_posts limit: 15 -%}
+- [{{ post.title | replace: '&#58;', ':' | replace: '&#58', ':' | replace: '[', '\[' | replace: ']', '\]' }}]({{ post.url | absolute_url }}){% if post.description %}: {{ post.description | strip_html | normalize_whitespace | truncatewords: 36 }}{% endif %}
+{% endfor -%}

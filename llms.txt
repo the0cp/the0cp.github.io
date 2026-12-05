@@ -1,0 +1,29 @@
+# the0cp
+
+> Theodore Cooper's engineering blog covers GPU inference, programming language interpreters and software tooling.
+
+## Browse
+
+- [About](https://the0cp.cc/about/)
+- [Article archive](https://the0cp.cc/archives/)
+- [Categories](https://the0cp.cc/categories/)
+- [Atom feed](https://the0cp.cc/feed.xml)
+- [Sitemap](https://the0cp.cc/sitemap.xml)
+
+## Recent articles
+
+- [I Removed the CPU from the LLM Decode Loop. It Didn't Make It Faster.](https://the0cp.cc/posts/gpu-first-llm-decoding/): I wondered whether letting the GPU control the decode loop would speed up generation. Asynchronous CUDA Graph replay already kept the GPU busy, and a step-level EOS check reduced the remaining gap to about a millisecond...
+- [Learning Technology Deeply - The Path to Becoming an Expert](https://the0cp.cc/posts/learning/): Becoming a technical expert requires more than learning tools, memorizing APIs, or following tutorials. This article explores how deep learning transforms information into mental models, practical abilities, and fundamental principles.
+- [Building a Register VM Interpreter - Ch. 11: Functions and Calls](https://the0cp.cc/posts/lang-p12/): This guide is about building a register-based VM interpreter from scratch. To evolve from an advanced calculator into a programming language, we must introduce reusable, isolated blocks of code. We need Functions.
+- [Building a Register VM Interpreter - Ch. 11: Variables and Scoping](https://the0cp.cc/posts/lang-p11/): This guide is about building a register-based VM interpreter from scratch. In this article, we are going to teach the compiler how to navigate both of these worlds. We will implement global variable routing, introduce the...
+- [Building a Register VM Interpreter - Ch. 10: Heap, Strings, and Hash Tables](https://the0cp.cc/posts/lang-p10/): This guide is about building a register-based VM interpreter from scratch. To escape this 64-bit limit, we have to look beyond the virtual stack and into the C heap.
+- [Building a Register VM Interpreter - Ch. 9: The Control Flow](https://the0cp.cc/posts/lang-p9/): This guide is about building a register-based VM interpreter from scratch. We will upgrade the VM to understand Jump instructions, and more importantly, we will teach the single-pass compiler how to calculate exactly where those jumps...
+- [Building a Register VM Interpreter - Ch. 8: The VM Core](https://the0cp.cc/posts/lang-p8/): This guide is about building a register-based VM interpreter from scratch. We will design the memory structures required to run a program, build the dispatch loop to fetch instructions, and write the logic to finally execute...
+- [Building a Register VM Interpreter - Ch. 7: Expression Descriptor and Register](https://the0cp.cc/posts/lang-p7/): This guide is about building a register-based VM interpreter from scratch. We need a mechanism to delay emitting bytecode until we know exactly where the data lives. We need a way to describe an expression's state...
+- [Building a Register VM Interpreter - Ch. 6: Single-Pass Pratt Parsing](https://the0cp.cc/posts/lang-p6/): This guide is about building a register-based VM interpreter from scratch. In a single-pass architecture, we do not build an AST. There are no intermediate tree nodes sitting in memory. Instead, we read a token, figure...
+- [Building a Register VM Interpreter - Ch. 5: Disassembler](https://the0cp.cc/posts/lang-p5/): This guide is about building a register-based VM interpreter from scratch. This part will inplement a Disassembler for easy debugging.
+- [Building a Register VM Interpreter - Ch. 4: Bytecode and Chunk](https://the0cp.cc/posts/lang-p4/): This guide is about building a register-based VM interpreter from scratch. This part will define set of instructions and build Chunks in VM.
+- [Building a Register VM Interpreter - Ch. 3: Lexical Analysis and Keywords](https://the0cp.cc/posts/lang-p3/): This guide is about building a register-based VM interpreter from scratch. It's time for us to turn to the front-end if the interpreter, transforming raw source code into the executable instructions.
+- [Building a Register VM Interpreter - Ch. 2: The Value System](https://the0cp.cc/posts/lang-p2/): This guide is about building a register-based VM interpreter from scratch. The value system is the foundational part to implement a dynamically typed languange.
+- [Building a Register VM Interpreter - Ch. 1: Introduction and Architecture](https://the0cp.cc/posts/lang-p1/): This guide is about building a register-based VM interpreter from scratch. The first part is the introduction of the project and overall architecture of the interpreter.
+- [Teach AI to Code Better - A Guide to Sanity and Productivity](https://the0cp.cc/posts/ai-code/): This guide provides a comprehensive framework for developers to effectively manage AI programming assistants like Claude, transforming them from unpredictable "chaos agents" to brilliant coding wizards. The key to success lies not in the AI itself,...

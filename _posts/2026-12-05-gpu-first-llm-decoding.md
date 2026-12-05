@@ -3,6 +3,9 @@ title: "I Removed the CPU from the LLM Decode Loop. It Didn't Make It Faster."
 author: the0cp
 tags: [LLM, CUDA, Benchmarking]
 categories: [Engineering]
+image:
+  path: /assets/img/blog/gpu-first/cover.jpg
+  alt: Three NVIDIA Turing GPU dies photographed by Fritzchens Fritz.
 description: >-
   I wondered whether letting the GPU control the decode loop would speed up
   generation. Asynchronous CUDA Graph replay already kept the GPU busy, and
@@ -87,3 +90,5 @@ _The left panel measures arrival at a local reader. The right panel measures the
 Moving the loop to the device reduced work the CPU could already overlap with GPU execution. With a step-level guard and streaming, the difference I could still measure was an earlier handoff after an unusually early EOS. The model kernels still took roughly the same time to produce the tokens.
 
 These measurements cover one slot and local token delivery. In a batched service or a server with several streams, the relevant question would be whether earlier slot reuse advances another request.
+
+*Cover photograph by [Fritzchens Fritz](https://commons.wikimedia.org/wiki/File:Turing_Chips_TU104_TU106_TU116_DSC08464-DSC08530_-_ZS-retouched_(50914922402).jpg), CC0 1.0.*

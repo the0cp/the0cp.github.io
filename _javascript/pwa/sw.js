@@ -1,92 +1,78 @@
 importScripts('./assets/js/data/swconf.js');
 
-const purge = swconf.purge;
-const interceptor = swconf.interceptor;
+const { purge, interceptor, cacheName } = swconf;
+const siteCaches = /^chirpy-\d+$/;
 
-function verifyUrl(url) {
+function isCacheable(url) {
   const requestUrl = new URL(url);
-  const requestPath = requestUrl.pathname;
-
-  if (!requestUrl.protocol.startsWith('http')) {
+  if (requestUrl.protocol !== 'http:' && requestUrl.protocol !== 'https:') {
     return false;
   }
 
-  for (const prefix of interceptor.urlPrefixes) {
-    if (requestUrl.href.startsWith(prefix)) {
-      return false;
-    }
-  }
+  return !interceptor.urlPrefixes.some((prefix) => url.startsWith(prefix)) &&
+    !interceptor.paths.some((path) => requestUrl.pathname.startsWith(path));
+}
 
-  for (const path of interceptor.paths) {
-    if (requestPath.startsWith(path)) {
-      return false;
-    }
-  }
-  return true;
+async function getSiteCacheNames() {
+  const keys = await caches.keys();
+  return keys.filter((key) => siteCaches.test(key)).sort().reverse();
 }
 
 self.addEventListener('install', (event) => {
-  if (purge) {
-    return;
-  }
+  event.waitUntil((async () => {
+    if (!purge) {
+      const cache = await caches.open(cacheName);
+      const resources = swconf.resources.map((url) => new Request(url, { cache: 'reload' }));
+      await cache.addAll(resources);
+    }
 
-  event.waitUntil(
-    caches.open(swconf.cacheName).then((cache) => {
-      return cache.addAll(swconf.resources);
-    })
-  );
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys().then((keyList) => {
-      return Promise.all(
-        keyList.map((key) => {
-          if (purge) {
-            return caches.delete(key);
-          } else {
-            if (key !== swconf.cacheName) {
-              return caches.delete(key);
-            }
-          }
-        })
-      );
-    })
-  );
-});
-
-self.addEventListener('message', (event) => {
-  if (event.data === 'SKIP_WAITING') {
-    self.skipWaiting();
-  }
+  event.waitUntil((async () => {
+    const keys = await getSiteCacheNames();
+    // Keep one earlier release so previously visited pages can still open offline.
+    const previous = keys.find((key) => key !== cacheName);
+    const expired = purge ? keys : keys.filter((key) => key !== cacheName && key !== previous);
+    await Promise.all(expired.map((key) => caches.delete(key)));
+  })());
 });
 
 self.addEventListener('fetch', (event) => {
-  if (event.request.headers.has('range')) {
+  const { request } = event;
+  if (purge || request.method !== 'GET' || request.headers.has('range') || !isCacheable(request.url)) {
     return;
   }
 
-  event.respondWith(
-    caches.match(event.request).then((response) => {
-      if (response) {
-        return response;
+  event.respondWith((async () => {
+    const cache = await caches.open(cacheName);
+    const isNavigation = request.mode === 'navigate';
+    if (!isNavigation) {
+      const cached = await cache.match(request);
+      if (cached) {
+        return cached;
       }
+    }
 
-      return fetch(event.request).then((response) => {
-        const url = event.request.url;
-
-        if (purge || event.request.method !== 'GET' || !verifyUrl(url)) {
-          return response;
+    try {
+      // Online navigations revalidate the page even while a worker update is installing.
+      const response = isNavigation ? await fetch(request, { cache: 'no-cache' }) : await fetch(request);
+      if (response.ok || response.type === 'opaque') {
+        event.waitUntil(cache.put(request, response.clone()).catch((error) => {
+          console.warn('Could not cache ' + request.url, error);
+        }));
+      }
+      return response;
+    } catch (networkError) {
+      for (const name of await getSiteCacheNames()) {
+        const cached = await caches.match(request, { cacheName: name });
+        if (cached) {
+          return cached;
         }
-
-        // See: <https://developers.google.com/web/fundamentals/primers/service-workers#cache_and_return_requests>
-        let responseToCache = response.clone();
-
-        caches.open(swconf.cacheName).then((cache) => {
-          cache.put(event.request, responseToCache);
-        });
-        return response;
-      });
-    })
-  );
+      }
+      throw networkError;
+    }
+  })());
 });

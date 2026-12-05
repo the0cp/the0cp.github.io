@@ -1,0 +1,13 @@
+# Jekyll build products and local tooling
+/_site/
+/tools/_site/
+/.jekyll-cache/
+/tools/.jekyll-cache/
+/.jekyll-metadata
+/.ruby-lsp/
+/.bundle/
+/vendor/bundle/
+/node_modules/
+.env
+.env.*
+!.env.example

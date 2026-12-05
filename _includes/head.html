@@ -12,7 +12,6 @@
   <script id="cookieyes" type="text/javascript" src="https://cdn-cookieyes.com/client_data/4a234529adfe7f29612c0be5/script.js"></script> 
   <!-- End cookieyes banner -->
 
-  {% include google_analytics.html %}
 
   {%- capture seo_tags -%}
     {% seo title=false %}
@@ -88,11 +87,8 @@
     <link rel="stylesheet" href="{{ site.data.origin[type].toc.css | relative_url }}">
   {% endif %}
 
-  {% if page.layout == 'post' or page.layout == 'page' or page.layout == 'home' %}
-    <link rel="stylesheet" href="{{ site.data.origin[type]['lazy-polyfill'].css | relative_url }}">
-  {% endif %}
-
   {% if page.layout == 'page' or page.layout == 'post' %}
+    <link rel="stylesheet" href="{{ site.data.origin[type]['lazy-polyfill'].css | relative_url }}">
     <!-- Image Popup -->
     <link rel="stylesheet" href="{{ site.data.origin[type].glightbox.css | relative_url }}">
   {% endif %}

@@ -5,6 +5,7 @@ tags: [LLM, CUDA, Benchmarking]
 categories: [Engineering]
 image:
   path: /assets/img/blog/gpu-first/cover.jpg
+  thumbnail: /assets/img/blog/gpu-first/card.webp
   alt: Three NVIDIA Turing GPU dies photographed by Fritzchens Fritz.
 description: >-
   I wondered whether letting the GPU control the decode loop would speed up

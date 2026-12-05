@@ -6,6 +6,7 @@
 
 - [About](https://the0cp.cc/about/)
 - [Article archive](https://the0cp.cc/archives/)
+- [Projects](https://the0cp.cc/projects/)
 - [Categories](https://the0cp.cc/categories/)
 - [Atom feed](https://the0cp.cc/feed.xml)
 - [Sitemap](https://the0cp.cc/sitemap.xml)

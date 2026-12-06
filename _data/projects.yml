@@ -44,7 +44,7 @@
   category: Typography · Nerd Font
   description: A terminal-focused Nerd Font patch of Google Sans Code, with four monospaced styles.
   cover: /assets/img/projects/gcode-nf.webp
-  alt: A type specimen with large monospaced characters and a Git prompt.
+  alt: A dark terminal-style specimen with monospaced characters and a Git prompt.
   source: https://github.com/the0cp/GCodeNF
 
 - id: easyre
@@ -52,7 +52,7 @@
   category: JavaScript · VS Code extension
   description: Insert common regex patterns from the Command Palette and visualize expressions with Regulex.
   cover: /assets/img/projects/easyre.webp
-  alt: An illustrative date string beside its regular expression.
+  alt: An illustrated regex insertion command, its expression, and a matching date.
   source: https://github.com/the0cp/easyre
 
 - id: objection

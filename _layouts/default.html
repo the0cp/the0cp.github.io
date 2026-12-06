@@ -9,7 +9,7 @@ layout: compress
 {% include lang.html %}
 
 {% assign section_navigation = false %}
-{% if page.layout == 'home' or page.layout == 'post' or page.collection == 'tabs' or page.layout == 'category' or page.layout == 'tag' %}
+{% if page.layout == 'home' or page.layout == 'post' or page.layout == 'page' or page.collection == 'tabs' or page.layout == 'category' or page.layout == 'tag' %}
   {% assign section_navigation = true %}
 {% endif %}
 {% if page.layout == 'post' and page.comments and site.comments.provider %}
@@ -27,6 +27,14 @@ layout: compress
 
   <body>
     {% include sidebar.html lang=lang %}
+
+    {% if section_navigation %}
+      <div id="section-loading" aria-hidden="true">
+        <span class="section-loading-spinner"></span>
+        <span class="section-loading-label">{{ site.data.locales[lang].navigation.loading | default: 'Loading page…' | escape }}</span>
+      </div>
+      <div id="section-loading-status" class="visually-hidden" role="status" aria-atomic="true"></div>
+    {% endif %}
 
     <div id="main-wrapper" class="d-flex justify-content-center">
       <div class="container d-flex flex-column px-xxl-5">

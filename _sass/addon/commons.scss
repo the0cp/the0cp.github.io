@@ -1095,6 +1095,47 @@ search {
 
 /* --- basic wrappers --- */
 
+#section-loading {
+  position: fixed;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--main-border-color);
+  border-radius: 0.5rem;
+  background: var(--main-bg);
+  color: var(--text-muted-color);
+  font-size: 0.85rem;
+  opacity: 0;
+  transform: translateY(-5px);
+  transition: opacity 140ms ease, transform 160ms ease;
+  pointer-events: none;
+
+  &.visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.section-loading-spinner {
+  width: 0.85rem;
+  height: 0.85rem;
+  border: 2px solid var(--main-border-color);
+  border-top-color: currentcolor;
+  border-radius: 50%;
+
+  .visible & {
+    animation: section-spin 580ms linear infinite;
+  }
+}
+
+@keyframes section-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
 :root:active-view-transition {
   view-transition-name: none;
 
@@ -1121,19 +1162,35 @@ search {
   }
 
   &::view-transition-new(section-incoming) {
-    animation: none;
+    animation: section-fade-in 330ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
     mix-blend-mode: normal;
   }
 
   &::view-transition-old(section-outgoing) {
-    animation: section-fade-out 200ms ease-in-out both;
+    animation: section-fade-out 310ms ease-in-out both;
     mix-blend-mode: normal;
   }
 
   @media (prefers-reduced-motion: reduce) {
+    &::view-transition-new(section-incoming) {
+      animation: none;
+    }
+
     &::view-transition-old(section-outgoing) {
       animation-duration: 80ms;
     }
+  }
+}
+
+@keyframes section-fade-in {
+  from {
+    opacity: 0.4;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
@@ -1144,6 +1201,17 @@ search {
 
   to {
     opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #section-loading {
+    transform: none;
+    transition: opacity 100ms ease;
+  }
+
+  #section-loading .section-loading-spinner {
+    animation: none;
   }
 }
 

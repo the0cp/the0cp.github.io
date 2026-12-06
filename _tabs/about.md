@@ -6,7 +6,7 @@ order: 5
 
 ## ***Hi there 👋😶‍🌫️***
 
-<center><img alt="card" src="https://github.com/user-attachments/assets/d5eeb8a2-5d47-47b8-a22d-522638007c2e" />
+<center><img alt="card" src="/assets/img/about/card.png" width="1075" height="650" loading="eager" fetchpriority="high">
 
 <i>A jigsaw falling into place,<i>  <br>
 
@@ -18,4 +18,4 @@ order: 5
 
 <i>not just once, not just twice.<i>  <br>
 
-🧩📻💻 
+🧩📻💻

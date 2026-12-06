@@ -6,6 +6,9 @@ const sidebar = document.querySelector('#sidebar nav');
 const links = [...sidebar.querySelectorAll('a.nav-link')];
 const regionSelectors = ['main', '#panel-wrapper', '#breadcrumb', '#topbar-title', '#tail-wrapper'];
 const regions = regionSelectors.map((selector) => document.querySelector(selector));
+const loading = document.getElementById('section-loading');
+const loadingLabel = loading.querySelector('.section-loading-label').textContent;
+const loadingStatus = document.getElementById('section-loading-status');
 const loadedAssets = new Map();
 const scrollPositions = new Map();
 let currentUrl = location.href;
@@ -13,8 +16,25 @@ let pending;
 let disposeContent;
 let activeTransition;
 
+function pageUrl(href) {
+  const url = new URL(href);
+  url.hash = '';
+  return url.href;
+}
+
+function showLoading() {
+  const zoom = Number(getComputedStyle(document.documentElement).zoom) || 1;
+  const mobile = document.getElementById('sidebar-trigger').getClientRects().length > 0;
+  const mainLeft = mobile ? 0 : regions[0].getBoundingClientRect().left;
+  const topbarBottom = document.getElementById('topbar-wrapper').getBoundingClientRect().bottom;
+  loading.style.left = `${Math.max(0, mainLeft) / zoom + 12}px`;
+  loading.style.top = `${Math.max(0, topbarBottom) / zoom + 10}px`;
+  loading.classList.add('visible');
+  loadingStatus.textContent = loadingLabel;
+}
+
 async function prepareSectionCovers(main, url) {
-  const covers = [...main.querySelectorAll('.preview-img img[src], img.preview-img[src]')].slice(0, 3);
+  const covers = [...main.querySelectorAll('.preview-img img[src], img.preview-img[src], img[fetchpriority="high"][src]')].slice(0, 3);
   if (!covers.length) {
     return;
   }
@@ -131,17 +151,28 @@ async function showSection(url, push, focusContent = false) {
   pending?.abort();
   const request = new AbortController();
   pending = request;
+  if (document.body.hasAttribute('sidebar-display')) {
+    document.querySelector('#mask').click();
+  }
+  const drawerSlide = document.querySelector('#main-wrapper').getAnimations();
+  const loadingTimer = setTimeout(() => {
+    if (pending === request) showLoading();
+  }, 135);
   let next;
   let content;
+  let destination = url;
 
   try {
-    const response = await fetch(url, {
+    const response = await fetch(pageUrl(url), {
       mode: 'same-origin',
       headers: { Accept: 'text/html' },
       signal: request.signal,
     });
-    if (!response.ok || response.redirected) {
+    if (!response.ok || !response.headers.get('content-type')?.includes('text/html')) {
       throw new Error('Could not load the requested section');
+    }
+    if (response.redirected) {
+      destination = response.url + new URL(url).hash;
     }
     next = new DOMParser().parseFromString(await response.text(), 'text/html');
     content = regionSelectors.map((selector) => next.querySelector(selector));
@@ -150,14 +181,16 @@ async function showSection(url, push, focusContent = false) {
     }
     for (const asset of next.querySelectorAll('[data-section-asset]')) {
       try {
-        await loadAsset(asset, url);
+        await loadAsset(asset, destination);
       } catch (error) {
-        loadedAssets.delete(assetUrl(asset, url));
-        console.warn('Could not load a page enhancement', assetUrl(asset, url), error);
+        loadedAssets.delete(assetUrl(asset, destination));
+        console.warn('Could not load a page enhancement', assetUrl(asset, destination), error);
       }
     }
     if (!request.signal.aborted) {
-      await prepareSectionCovers(content[0], url);
+      await prepareSectionCovers(content[0], destination);
+      // The drawer must be stationary before the browser captures the outgoing page.
+      await Promise.allSettled(drawerSlide.map((animation) => animation.finished));
     }
   } catch (error) {
     if (!request.signal.aborted) {
@@ -168,20 +201,19 @@ async function showSection(url, push, focusContent = false) {
       }
     }
     return;
-  }
-
-  if (document.body.hasAttribute('sidebar-display') && !request.signal.aborted) {
-    document.querySelector('#mask').click();
-    // Take the content snapshot after the mobile drawer's slide has finished.
-    const drawerSlide = document.querySelector('#main-wrapper').getAnimations();
-    await Promise.allSettled(drawerSlide.map((animation) => animation.finished));
+  } finally {
+    clearTimeout(loadingTimer);
+    if (pending === request) {
+      loading.classList.remove('visible');
+      loadingStatus.textContent = '';
+    }
   }
 
   if (request.signal.aborted) return;
 
   const render = () => {
     if (!request.signal.aborted) {
-      renderSection(url, push, focusContent, next.title, content);
+      renderSection(destination, push, focusContent, next.title, content);
     }
   };
   if (document.startViewTransition && CSS.supports('selector(:active-view-transition)')) {
@@ -202,16 +234,26 @@ async function showSection(url, push, focusContent = false) {
     transition.finished.then(finish, finish);
     return;
   }
-  render();
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    regions[0].animate?.([{ opacity: 0.9 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !regions[0].animate) {
+    render();
+    return;
   }
+  const fadeOut = regions[0].animate([{ opacity: 1 }, { opacity: 0.65 }], {
+    duration: 95, easing: 'ease-out', fill: 'forwards',
+  });
+  await fadeOut.finished;
+  fadeOut.cancel();
+  if (request.signal.aborted) return;
+  render();
+  regions[0].animate([{ opacity: 0.65 }, { opacity: 1 }], { duration: 230, easing: 'ease-out' });
 }
 
 function renderSection(url, push, focusContent, title, content) {
   scrollPositions.set(currentUrl, window.scrollY);
   if (push) {
     history.pushState({ sectionNavigation: true }, '', url);
+  } else if (location.href !== url) {
+    history.replaceState({ sectionNavigation: true }, '', url);
   }
   currentUrl = url;
   disposeContent();
@@ -238,7 +280,19 @@ function renderSection(url, push, focusContent, title, content) {
     regions[0].tabIndex = -1;
     regions[0].focus({ preventScroll: true });
   }
-  window.scrollTo({ top: push ? 0 : (scrollPositions.get(url) ?? 0), behavior: 'instant' });
+  const savedScroll = push ? undefined : scrollPositions.get(url);
+  let id = new URL(url).hash.slice(1);
+  try {
+    id = decodeURIComponent(id);
+  } catch {
+    // Match malformed fragments literally, as a regular document navigation would.
+  }
+  const anchor = id && document.getElementById(id);
+  if (savedScroll === undefined && anchor) {
+    anchor.scrollIntoView({ behavior: 'instant' });
+  } else {
+    window.scrollTo({ top: savedScroll ?? 0, behavior: 'instant' });
+  }
 }
 
 initSidebar();
@@ -256,12 +310,19 @@ history.scrollRestoration = 'manual';
 
 document.addEventListener('click', (event) => {
   const link = event.target.closest('a[href]');
-  if (!link || link.origin !== location.origin || link.target || link.hash || link.hasAttribute('download') ||
+  if (!link || link.origin !== location.origin || link.protocol !== location.protocol ||
+      link.target || link.hasAttribute('download') ||
+      link.matches('.img-link, [rel~="external"]') ||
       event.defaultPrevented || event.button !== 0 || event.metaKey ||
       event.ctrlKey || event.shiftKey || event.altKey) {
     return;
   }
-  if (!link.hasAttribute('data-section-link') && !links.some((tab) => tab.pathname === link.pathname)) return;
+  const file = link.pathname.split('/').at(-1);
+  if (file.includes('.') && !/\.html?$/i.test(file)) return;
+  if (pageUrl(link.href) === pageUrl(currentUrl) && link.hash) {
+    pending?.abort();
+    return;
+  }
   event.preventDefault();
   if (link.href !== currentUrl) {
     showSection(link.href, true, event.detail === 0);
@@ -279,8 +340,14 @@ window.addEventListener('message', (event) => {
   }
 });
 
-window.addEventListener('popstate', (event) => {
-  if (event.state?.sectionNavigation && location.href !== currentUrl) {
+window.addEventListener('popstate', () => {
+  if (pageUrl(location.href) !== pageUrl(currentUrl)) {
     showSection(location.href, false);
+  } else {
+    currentUrl = location.href;
   }
+});
+
+window.addEventListener('hashchange', () => {
+  if (pageUrl(location.href) === pageUrl(currentUrl)) currentUrl = location.href;
 });

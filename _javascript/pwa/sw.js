@@ -9,7 +9,9 @@ function isCacheable(url) {
     return false;
   }
 
-  return !interceptor.urlPrefixes.some((prefix) => url.startsWith(prefix)) &&
+  const host = requestUrl.hostname;
+  const excludedHost = interceptor.hosts?.some((domain) => host === domain || host.endsWith(`.${domain}`));
+  return !excludedHost &&
     !interceptor.paths.some((path) => requestUrl.pathname.startsWith(path));
 }
 

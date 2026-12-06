@@ -32,12 +32,20 @@ const swconf = {
         {% endfor %}
       ],
 
-      {%- comment -%} URLs containing the following prefixes will not be cached. {%- endcomment -%}
-      urlPrefixes: [
-        {% if site.analytics.goatcounter.id != nil and site.pageviews.provider == 'goatcounter' %}
-          'https://{{ site.analytics.goatcounter.id }}.goatcounter.com/counter/'
-        {% endif %}
-      ]
+      {%- capture excluded_hosts -%}
+        {%- case site.comments.provider -%}
+          {%- when 'disqus' -%}disqus.com|
+          {%- when 'utterances' -%}utteranc.es|
+          {%- when 'giscus' -%}giscus.app|
+        {%- endcase -%}
+        {%- if site.analytics.google.id -%}googletagmanager.com|google-analytics.com|{%- endif -%}
+        {%- if site.analytics.goatcounter.id or site.pageviews.provider == 'goatcounter' -%}goatcounter.com|zgo.at|{%- endif -%}
+        {%- if site.analytics.cloudflare.id -%}cloudflareinsights.com|{%- endif -%}
+        {%- if site.analytics.fathom.id -%}usefathom.com|{%- endif -%}
+        {%- if site.analytics.umami.id and site.analytics.umami.domain -%}{{ site.analytics.umami.domain }}|{%- endif -%}
+        {%- if site.analytics.matomo.id and site.analytics.matomo.domain -%}{{ site.analytics.matomo.domain }}|{%- endif -%}
+      {%- endcapture -%}
+      hosts: {{ excluded_hosts | split: '|' | jsonify }}
     },
 
     purge: false

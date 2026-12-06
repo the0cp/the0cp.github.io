@@ -1,15 +1,51 @@
 import { basic, initSidebar, initTopbar } from './modules/layouts';
-import { categoryCollapse, imgPopup, initLocaleDatetime, loadImg } from './modules/plugins';
+import { loadTooptip } from './modules/components/tooltip-loader';
+import { categoryCollapse, imgPopup, initClipboard, initLocaleDatetime, initToc, loadImg } from './modules/plugins';
 
 const sidebar = document.querySelector('#sidebar nav');
 const links = [...sidebar.querySelectorAll('a.nav-link')];
-const regionSelectors = ['main', '#panel-wrapper', '#breadcrumb', '#topbar-title'];
+const regionSelectors = ['main', '#panel-wrapper', '#breadcrumb', '#topbar-title', '#tail-wrapper'];
 const regions = regionSelectors.map((selector) => document.querySelector(selector));
 const loadedAssets = new Map();
 const scrollPositions = new Map();
 let currentUrl = location.href;
 let pending;
-let lightbox;
+let disposeContent;
+let activeTransition;
+
+async function prepareSectionCovers(main, url) {
+  const covers = [...main.querySelectorAll('.preview-img img[src], img.preview-img[src]')].slice(0, 3);
+  if (!covers.length) {
+    return;
+  }
+  // Decode the elements that will be rendered, including in browsers that do not reuse preloads.
+  document.adoptNode(main);
+  const decodes = covers.map((cover) => {
+    cover.loading = 'eager';
+    cover.src = new URL(cover.getAttribute('src'), url).href;
+    return cover.decode();
+  });
+
+  // Keep the current view during a short preload, then let slow covers fade in on arrival.
+  let timeout;
+  await Promise.race([
+    Promise.allSettled(decodes),
+    new Promise((resolve) => { timeout = setTimeout(resolve, 350); }),
+  ]);
+  clearTimeout(timeout);
+  for (const cover of covers) {
+    if (!cover.complete) {
+      cover.addEventListener('load', () => {
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          cover.animate?.([{ opacity: 0 }, { opacity: 1 }], {
+            duration: 180,
+            easing: 'ease-out',
+          });
+        }
+      }, { once: true });
+    }
+  }
+}
 
 function assetUrl(element, base = location.href) {
   const attribute = element.tagName === 'LINK' ? 'href' : 'src';
@@ -34,7 +70,7 @@ function loadAsset(element, base) {
   return loadedAssets.get(url);
 }
 
-function initContent() {
+function initContent({ loaded = false } = {}) {
   loadImg();
   if (window.dayjs && document.querySelector('[data-ts]')) {
     initLocaleDatetime();
@@ -42,9 +78,53 @@ function initContent() {
   if (document.querySelector('main .card.categories')) {
     categoryCollapse();
   }
-  if (document.querySelector('main .popup')) {
-    lightbox = imgPopup();
+  const main = regions[0];
+  const lightbox = window.GLightbox && main.querySelector('.popup') ? imgPopup() : undefined;
+  const clipboard = initClipboard();
+  const toc = initToc();
+  const tooltips = [main, regions[4]].map(loadTooptip);
+  const math = main.querySelector('[data-post-math]') && window.MathJax;
+  if (loaded && math?.startup) {
+    math.startup.promise.then(() => {
+      if (disposeContent === dispose) {
+        return math.typesetPromise([main]);
+      }
+    }).catch((error) => console.warn('Could not typeset article math', error));
   }
+  renderDiagrams();
+
+  function dispose() {
+    lightbox?.destroy();
+    clipboard();
+    toc?.();
+    tooltips.forEach((cleanup) => cleanup());
+    math?.typesetClear?.([main]);
+  }
+  return dispose;
+}
+
+function renderDiagrams() {
+  const article = regions[0].querySelector('[data-post-mermaid]');
+  if (!article || !window.mermaid) {
+    return;
+  }
+  const diagrams = [...article.querySelectorAll('.language-mermaid')].map((source) => {
+    const code = source.closest('pre');
+    let diagram = code.nextElementSibling;
+    if (!diagram?.classList.contains('mermaid')) {
+      diagram = document.createElement('pre');
+      diagram.className = 'mermaid';
+      code.classList.add('d-none');
+      code.after(diagram);
+    }
+    diagram.textContent = source.textContent;
+    diagram.removeAttribute('data-processed');
+    return diagram;
+  });
+  const mode = document.documentElement.dataset.mode;
+  const dark = mode ? mode === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  mermaid.initialize({ theme: dark ? 'dark' : 'default', startOnLoad: false });
+  mermaid.run({ nodes: diagrams }).catch((error) => console.warn('Could not render article diagrams', error));
 }
 
 async function showSection(url, push, focusContent = false) {
@@ -69,7 +149,15 @@ async function showSection(url, push, focusContent = false) {
       throw new Error('The requested page cannot be loaded as a section');
     }
     for (const asset of next.querySelectorAll('[data-section-asset]')) {
-      await loadAsset(asset, url);
+      try {
+        await loadAsset(asset, url);
+      } catch (error) {
+        loadedAssets.delete(assetUrl(asset, url));
+        console.warn('Could not load a page enhancement', assetUrl(asset, url), error);
+      }
+    }
+    if (!request.signal.aborted) {
+      await prepareSectionCovers(content[0], url);
     }
   } catch (error) {
     if (!request.signal.aborted) {
@@ -82,9 +170,14 @@ async function showSection(url, push, focusContent = false) {
     return;
   }
 
-  if (request.signal.aborted) {
-    return;
+  if (document.body.hasAttribute('sidebar-display') && !request.signal.aborted) {
+    document.querySelector('#mask').click();
+    // Take the content snapshot after the mobile drawer's slide has finished.
+    const drawerSlide = document.querySelector('#main-wrapper').getAnimations();
+    await Promise.allSettled(drawerSlide.map((animation) => animation.finished));
   }
+
+  if (request.signal.aborted) return;
 
   const render = () => {
     if (!request.signal.aborted) {
@@ -92,14 +185,27 @@ async function showSection(url, push, focusContent = false) {
     }
   };
   if (document.startViewTransition && CSS.supports('selector(:active-view-transition)')) {
-    document.startViewTransition(render);
+    const root = document.documentElement;
+    activeTransition?.skipTransition();
+    root.removeAttribute('data-section-replaced');
+    const transition = document.startViewTransition(() => {
+      root.setAttribute('data-section-replaced', '');
+      render();
+    });
+    activeTransition = transition;
+    const finish = () => {
+      if (activeTransition === transition) {
+        root.removeAttribute('data-section-replaced');
+        activeTransition = undefined;
+      }
+    };
+    transition.finished.then(finish, finish);
     return;
   }
   render();
-  regions[0].animate?.(
-    [{ opacity: 0.6 }, { opacity: 1 }],
-    { duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 100 : 160, easing: 'ease-out' }
-  );
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    regions[0].animate?.([{ opacity: 0.9 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' });
+  }
 }
 
 function renderSection(url, push, focusContent, title, content) {
@@ -108,8 +214,7 @@ function renderSection(url, push, focusContent, title, content) {
     history.pushState({ sectionNavigation: true }, '', url);
   }
   currentUrl = url;
-  lightbox?.destroy();
-  lightbox = undefined;
+  disposeContent();
   document.querySelector('#search-input').value = '';
   document.querySelector('#search-cancel').click();
   if (document.body.hasAttribute('sidebar-display')) {
@@ -128,7 +233,7 @@ function renderSection(url, push, focusContent, title, content) {
       link.removeAttribute('aria-current');
     }
   }
-  initContent();
+  disposeContent = initContent({ loaded: true });
   if (focusContent) {
     regions[0].tabIndex = -1;
     regions[0].focus({ preventScroll: true });
@@ -138,8 +243,9 @@ function renderSection(url, push, focusContent, title, content) {
 
 initSidebar();
 initTopbar();
-basic();
-initContent();
+basic({ tooltips: false });
+loadTooptip(document.querySelector('#sidebar'));
+disposeContent = initContent();
 
 for (const asset of document.querySelectorAll('[data-section-asset]')) {
   loadedAssets.set(assetUrl(asset), Promise.resolve());
@@ -148,13 +254,14 @@ for (const asset of document.querySelectorAll('[data-section-asset]')) {
 history.replaceState({ ...history.state, sectionNavigation: true }, '');
 history.scrollRestoration = 'manual';
 
-sidebar.addEventListener('click', (event) => {
-  const link = event.target.closest('a.nav-link');
-  if (!link || link.origin !== location.origin || link.target || link.hash ||
+document.addEventListener('click', (event) => {
+  const link = event.target.closest('a[href]');
+  if (!link || link.origin !== location.origin || link.target || link.hash || link.hasAttribute('download') ||
       event.defaultPrevented || event.button !== 0 || event.metaKey ||
       event.ctrlKey || event.shiftKey || event.altKey) {
     return;
   }
+  if (!link.hasAttribute('data-section-link') && !links.some((tab) => tab.pathname === link.pathname)) return;
   event.preventDefault();
   if (link.href !== currentUrl) {
     showSection(link.href, true, event.detail === 0);
@@ -163,6 +270,12 @@ sidebar.addEventListener('click', (event) => {
     if (document.body.hasAttribute('sidebar-display')) {
       document.querySelector('#mask').click();
     }
+  }
+});
+
+window.addEventListener('message', (event) => {
+  if (event.source === window && event.data?.direction === 'mode-toggle') {
+    renderDiagrams();
   }
 });
 

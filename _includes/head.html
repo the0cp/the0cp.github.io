@@ -78,7 +78,7 @@
   {% endunless %}
 
   <!-- Theme style -->
-  <link rel="stylesheet" href="{{ '/assets/css/:THEME.css' | replace: ':THEME', site.theme | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/:THEME.css' | replace: ':THEME', site.theme | relative_url }}?v={{ asset_revision }}">
 
   {% if type == 'basic' %}
     <link rel="stylesheet" href="{{ site.data.origin.basic.webfonts | relative_url }}">
@@ -90,7 +90,7 @@
   <!-- 3rd-party Dependencies -->
 
   {% if site.toc and page.toc %}
-    <link rel="stylesheet" href="{{ site.data.origin[type].toc.css | relative_url }}">
+    <link rel="stylesheet" href="{{ site.data.origin[type].toc.css | relative_url }}"{% if section_navigation %} data-section-asset{% endif %}>
   {% endif %}
 
   {% if page.layout == 'page' or page.layout == 'post' %}

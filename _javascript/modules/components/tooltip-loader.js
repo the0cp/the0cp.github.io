@@ -1,11 +1,12 @@
 import Tooltip from 'bootstrap/js/src/tooltip';
 
-export function loadTooptip() {
-  const tooltipTriggerList = document.querySelectorAll(
+export function loadTooptip(root = document) {
+  const tooltipTriggerList = root.querySelectorAll(
     '[data-bs-toggle="tooltip"]'
   );
 
-  [...tooltipTriggerList].map(
-    (tooltipTriggerEl) => new Tooltip(tooltipTriggerEl)
+  const tooltips = [...tooltipTriggerList].map(
+    (tooltipTriggerEl) => Tooltip.getOrCreateInstance(tooltipTriggerEl)
   );
+  return () => tooltips.forEach((tooltip) => tooltip.dispose());
 }

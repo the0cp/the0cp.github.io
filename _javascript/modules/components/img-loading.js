@@ -47,8 +47,8 @@ export function loadImg() {
   });
 
   // Images loaded from the browser cache do not trigger the 'load' event
-  document.querySelectorAll('article img[loading="lazy"]').forEach((img) => {
-    if (img.complete) {
+  images.forEach((img) => {
+    if (img.complete && !img.hasAttribute(ATTR_DATA_LQIP)) {
       removeCover.call(img, cover.SHIMMER);
     }
   });

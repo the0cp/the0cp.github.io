@@ -2,20 +2,17 @@
  * TOC button, topbar and popup for mobile devices
  */
 
-const $tocBar = document.getElementById('toc-bar');
-const $soloTrigger = document.getElementById('toc-solo-trigger');
-const $triggers = document.getElementsByClassName('toc-trigger');
-const $popup = document.getElementById('toc-popup');
-const $btnClose = document.getElementById('toc-popup-close');
-
 const SCROLL_LOCK = 'overflow-hidden';
 const CLOSING = 'closing';
+const BAR_HEIGHT = 16 * 3; // 3rem
 
 export class TocMobile {
-  static #invisible = true;
-  static #barHeight = 16 * 3; // 3rem
+  #observer;
+  #bar = document.getElementById('toc-bar');
+  #soloTrigger = document.getElementById('toc-solo-trigger');
+  #popup = document.getElementById('toc-popup');
 
-  static options = {
+  options = {
     tocSelector: '#toc-popup-content',
     contentSelector: '.content',
     ignoreSelector: '[data-toc-skip]',
@@ -23,57 +20,55 @@ export class TocMobile {
     orderedList: false,
     scrollSmooth: false,
     collapseDepth: 4,
-    headingsOffset: this.#barHeight
+    headingsOffset: BAR_HEIGHT
   };
 
-  static initBar() {
-    const observer = new IntersectionObserver(
+  initBar() {
+    this.#observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          $tocBar.classList.toggle('invisible', entry.isIntersecting);
+          this.#bar.classList.toggle('invisible', entry.isIntersecting);
         });
       },
-      { rootMargin: `-${this.#barHeight}px 0px 0px 0px` }
+      { rootMargin: `-${BAR_HEIGHT}px 0px 0px 0px` }
     );
 
-    observer.observe($soloTrigger);
-    this.#invisible = false;
+    this.#observer.observe(this.#soloTrigger);
   }
 
-  static listenAnchors() {
-    const $anchors = document.getElementsByClassName('toc-link');
-    [...$anchors].forEach((anchor) => {
+  listenAnchors() {
+    this.#popup.querySelectorAll('.toc-link').forEach((anchor) => {
       anchor.onclick = () => this.hidePopup();
     });
   }
 
-  static refresh() {
-    if (this.#invisible) {
+  refresh() {
+    if (!this.#observer) {
       this.initComponents();
     }
     tocbot.refresh(this.options);
     this.listenAnchors();
   }
 
-  static get popupOpened() {
-    return $popup.open;
+  get popupOpened() {
+    return this.#popup.open;
   }
 
-  static showPopup() {
+  showPopup() {
     this.lockScroll(true);
-    $popup.showModal();
-    const activeItem = $popup.querySelector('li.is-active-li');
-    activeItem.scrollIntoView({ block: 'center' });
+    this.#popup.showModal();
+    const activeItem = this.#popup.querySelector('li.is-active-li');
+    activeItem?.scrollIntoView({ block: 'center' });
   }
 
-  static hidePopup() {
-    $popup.toggleAttribute(CLOSING);
+  hidePopup() {
+    this.#popup.toggleAttribute(CLOSING);
 
-    $popup.addEventListener(
+    this.#popup.addEventListener(
       'animationend',
       () => {
-        $popup.toggleAttribute(CLOSING);
-        $popup.close();
+        this.#popup.toggleAttribute(CLOSING);
+        this.#popup.close();
       },
       { once: true }
     );
@@ -81,13 +76,13 @@ export class TocMobile {
     this.lockScroll(false);
   }
 
-  static lockScroll(enable) {
+  lockScroll(enable) {
     document.documentElement.classList.toggle(SCROLL_LOCK, enable);
     document.body.classList.toggle(SCROLL_LOCK, enable);
   }
 
-  static clickBackdrop(event) {
-    if ($popup.hasAttribute(CLOSING)) {
+  clickBackdrop(event) {
+    if (this.#popup.hasAttribute(CLOSING)) {
       return;
     }
 
@@ -102,24 +97,32 @@ export class TocMobile {
     }
   }
 
-  static initComponents() {
+  initComponents() {
     this.initBar();
 
-    [...$triggers].forEach((trigger) => {
+    document.querySelectorAll('.toc-trigger').forEach((trigger) => {
       trigger.onclick = () => this.showPopup();
     });
 
-    $popup.onclick = (e) => this.clickBackdrop(e);
-    $btnClose.onclick = () => this.hidePopup();
-    $popup.oncancel = (e) => {
+    this.#popup.onclick = (e) => this.clickBackdrop(e);
+    document.getElementById('toc-popup-close').onclick = () => this.hidePopup();
+    this.#popup.oncancel = (e) => {
       e.preventDefault();
       this.hidePopup();
     };
   }
 
-  static init() {
+  init() {
     tocbot.init(this.options);
     this.listenAnchors();
     this.initComponents();
+  }
+
+  destroy() {
+    this.#observer?.disconnect();
+    if (this.#popup.open) {
+      this.#popup.close();
+      this.lockScroll(false);
+    }
   }
 }

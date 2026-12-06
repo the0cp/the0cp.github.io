@@ -13,7 +13,7 @@ tail_includes:
 
 {% include toc-status.html %}
 
-<article class="px-1" data-toc="{{ enable_toc }}">
+<article class="px-1" data-toc="{{ enable_toc }}"{% if page.math %} data-post-math{% endif %}{% if page.mermaid %} data-post-mermaid{% endif %}>
   <header>
     <h1 data-toc-skip>{{ page.title }}</h1>
     {% if page.description %}

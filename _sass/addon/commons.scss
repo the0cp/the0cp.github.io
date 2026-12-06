@@ -1099,28 +1099,51 @@ search {
   view-transition-name: none;
 
   main {
-    view-transition-name: section-content;
+    view-transition-name: section-outgoing;
+    background-color: var(--main-bg);
+  }
+
+  &[data-section-replaced] main {
+    view-transition-name: section-incoming;
   }
 
   &::view-transition {
     pointer-events: none;
   }
 
-  &::view-transition-group(section-content) {
+  &::view-transition-group(section-outgoing),
+  &::view-transition-group(section-incoming) {
     animation: none;
   }
 
-  &::view-transition-old(section-content),
-  &::view-transition-new(section-content) {
-    animation-duration: 160ms;
-    animation-timing-function: ease-in-out;
+  &::view-transition-group(section-outgoing) {
+    z-index: 1;
+  }
+
+  &::view-transition-new(section-incoming) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+
+  &::view-transition-old(section-outgoing) {
+    animation: section-fade-out 200ms ease-in-out both;
+    mix-blend-mode: normal;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    &::view-transition-old(section-content),
-    &::view-transition-new(section-content) {
-      animation-duration: 100ms;
+    &::view-transition-old(section-outgoing) {
+      animation-duration: 80ms;
     }
+  }
+}
+
+@keyframes section-fade-out {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
   }
 }
 

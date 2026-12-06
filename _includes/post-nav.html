@@ -7,6 +7,7 @@
   {% if page.previous.url %}
     <a
       href="{{ site.baseurl }}{{ page.previous.url }}"
+      data-section-link
       class="btn btn-outline-primary"
       aria-label="{{ previous }}"
     >
@@ -21,6 +22,7 @@
   {% if page.next.url %}
     <a
       href="{{ site.baseurl }}{{page.next.url}}"
+      data-section-link
       class="btn btn-outline-primary"
       aria-label="{{ next }}"
     >

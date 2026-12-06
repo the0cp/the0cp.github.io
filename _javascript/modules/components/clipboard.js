@@ -43,7 +43,7 @@ function showTooltip(btn) {
 }
 
 function hideTooltip(btn) {
-  Tooltip.getInstance(btn).hide();
+  Tooltip.getInstance(btn)?.hide();
   btn.removeAttribute(ATTR_TITLE_ORIGIN);
 }
 
@@ -60,12 +60,12 @@ function resumeIcon(btn) {
 function setCodeClipboard() {
   const clipboardList = document.querySelectorAll(clipboardSelector);
 
-  if (clipboardList.length === 0) {
+  if (clipboardList.length === 0 || !window.ClipboardJS) {
     return;
   }
 
   // Initial the clipboard.js object
-  const clipboard = new ClipboardJS(clipboardSelector, {
+  const clipboard = new ClipboardJS(clipboardList, {
     target: (trigger) => {
       const codeBlock = trigger.parentNode.nextElementSibling;
       return codeBlock.querySelector('code .rouge-code');
@@ -74,7 +74,7 @@ function setCodeClipboard() {
 
   [...clipboardList].map(
     (elem) =>
-      new Tooltip(elem, {
+      Tooltip.getOrCreateInstance(elem, {
         placement: 'left'
       })
   );
@@ -98,6 +98,7 @@ function setCodeClipboard() {
       unlock(trigger);
     }, TIMEOUT);
   });
+  return clipboard;
 }
 
 function setLinkClipboard() {
@@ -108,7 +109,7 @@ function setLinkClipboard() {
   }
 
   btnCopyLink.addEventListener('click', (e) => {
-    const target = e.target;
+    const target = e.currentTarget;
 
     if (isLocked(target)) {
       return;
@@ -121,7 +122,7 @@ function setLinkClipboard() {
 
       // Switch tooltip title
       target.setAttribute(ATTR_TITLE_ORIGIN, succeedTitle);
-      Tooltip.getInstance(target).show();
+      Tooltip.getInstance(target)?.show();
 
       lock(target);
 
@@ -133,11 +134,12 @@ function setLinkClipboard() {
   });
 
   btnCopyLink.addEventListener('mouseleave', (e) => {
-    Tooltip.getInstance(e.target).hide();
+    Tooltip.getInstance(e.currentTarget)?.hide();
   });
 }
 
 export function initClipboard() {
-  setCodeClipboard();
+  const clipboard = setCodeClipboard();
   setLinkClipboard();
+  return () => clipboard?.destroy();
 }

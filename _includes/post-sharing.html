@@ -13,7 +13,7 @@
       {%- endcapture -%}
 
       {% if share.type == 'Mastodon' %}
-        <script defer type="module" src="https://cdn.jsdelivr.net/npm/@justinribeiro/share-to-mastodon/+esm"></script>
+        <script defer type="module" src="https://cdn.jsdelivr.net/npm/@justinribeiro/share-to-mastodon/+esm"{% if section_navigation %} data-section-asset{% endif %}></script>
         <button class="btn text-start" {{ tooltip }}>
           <share-to-mastodon
             class="share-mastodon"

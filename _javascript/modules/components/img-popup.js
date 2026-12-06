@@ -57,4 +57,5 @@ export function imgPopup() {
       }
     });
   }
+  return current;
 }

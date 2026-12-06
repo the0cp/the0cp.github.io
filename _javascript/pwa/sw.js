@@ -48,8 +48,9 @@ self.addEventListener('fetch', (event) => {
 
   event.respondWith((async () => {
     const cache = await caches.open(cacheName);
-    const isNavigation = request.mode === 'navigate';
-    if (!isNavigation) {
+    const isPage = request.mode === 'navigate' ||
+      (request.mode === 'same-origin' && request.headers.get('accept') === 'text/html');
+    if (!isPage) {
       const cached = await cache.match(request);
       if (cached) {
         return cached;
@@ -57,8 +58,8 @@ self.addEventListener('fetch', (event) => {
     }
 
     try {
-      // Online navigations revalidate the page even while a worker update is installing.
-      const response = isNavigation ? await fetch(request, { cache: 'no-cache' }) : await fetch(request);
+      // Both full and in-page navigations revalidate online and fall back to the offline cache.
+      const response = isPage ? await fetch(request, { cache: 'no-cache' }) : await fetch(request);
       if (response.ok || response.type === 'opaque') {
         event.waitUntil(cache.put(request, response.clone()).catch((error) => {
           console.warn('Could not cache ' + request.url, error);

@@ -1095,6 +1095,35 @@ search {
 
 /* --- basic wrappers --- */
 
+:root:active-view-transition {
+  view-transition-name: none;
+
+  main {
+    view-transition-name: section-content;
+  }
+
+  &::view-transition {
+    pointer-events: none;
+  }
+
+  &::view-transition-group(section-content) {
+    animation: none;
+  }
+
+  &::view-transition-old(section-content),
+  &::view-transition-new(section-content) {
+    animation-duration: 160ms;
+    animation-timing-function: ease-in-out;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::view-transition-old(section-content),
+    &::view-transition-new(section-content) {
+      animation-duration: 100ms;
+    }
+  }
+}
+
 #main-wrapper {
   position: relative;
 

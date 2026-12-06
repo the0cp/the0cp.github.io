@@ -47,20 +47,24 @@
   {% assign urls = urls | append: ',' | append: site.data.origin[type].mermaid.js %}
 {% endif %}
 
-{% include jsdelivr-combine.html urls=urls %}
+{% include jsdelivr-combine.html urls=urls section_navigation=section_navigation %}
 
-{% case page.layout %}
-  {% when 'home', 'categories', 'post', 'page' %}
-    {% assign js = page.layout %}
-  {% when 'archives', 'category', 'tag' %}
-    {% assign js = 'misc' %}
-  {% else %}
-    {% assign js = 'commons' %}
-{% endcase %}
+{% if section_navigation %}
+  {% assign js = 'sections' %}
+{% else %}
+  {% case page.layout %}
+    {% when 'home', 'categories', 'post', 'page' %}
+      {% assign js = page.layout %}
+    {% when 'archives', 'category', 'tag' %}
+      {% assign js = 'misc' %}
+    {% else %}
+      {% assign js = 'commons' %}
+  {% endcase %}
+{% endif %}
 
 {% capture script %}/assets/js/dist/{{ js }}.min.js{% endcapture %}
 
-<script src="{{ script | relative_url }}"></script>
+<script src="{{ script | relative_url }}"{% if section_navigation %} data-section-navigation{% endif %}></script>
 
 {% if page.math %}
   <!-- MathJax -->

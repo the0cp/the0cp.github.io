@@ -94,9 +94,9 @@
   {% endif %}
 
   {% if page.layout == 'page' or page.layout == 'post' %}
-    <link rel="stylesheet" href="{{ site.data.origin[type]['lazy-polyfill'].css | relative_url }}">
+    <link rel="stylesheet" href="{{ site.data.origin[type]['lazy-polyfill'].css | relative_url }}"{% if section_navigation %} data-section-asset{% endif %}>
     <!-- Image Popup -->
-    <link rel="stylesheet" href="{{ site.data.origin[type].glightbox.css | relative_url }}">
+    <link rel="stylesheet" href="{{ site.data.origin[type].glightbox.css | relative_url }}"{% if section_navigation %} data-section-asset{% endif %}>
   {% endif %}
 
   <!-- JavaScript -->

@@ -69,6 +69,7 @@ export default [
   build('page'),
   build('post'),
   build('misc'),
+  build('sections'),
   build('app', { src: SRC_PWA, jekyll: true }),
   build('sw', { src: SRC_PWA, jekyll: true })
 ];

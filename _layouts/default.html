@@ -8,6 +8,11 @@ layout: compress
 
 {% include lang.html %}
 
+{% assign section_navigation = false %}
+{% if page.layout == 'home' or page.collection == 'tabs' %}
+  {% assign section_navigation = true %}
+{% endif %}
+
 {% if site.theme_mode %}
   {% capture prefer_mode %}data-mode="{{ site.theme_mode }}"{% endcapture %}
 {% endif %}

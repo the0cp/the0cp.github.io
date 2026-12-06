@@ -31,13 +31,37 @@
   alt: An illustration of MIDI chords, bass notes, and velocities in a piano roll.
   source: https://github.com/the0cp/beatflow-skill
 
-- id: filehttp
-  name: FileHttp-Go
-  category: Go · Networking
-  description: A small HTTP server for uploading and serving validated JSON files, with mutual TLS on the upload endpoint.
-  cover: /assets/img/projects/filehttp.webp
-  alt: An illustration of uploading a JSON file and receiving a 200 OK response.
-  source: https://github.com/the0cp/fileHttp-go
+- id: gcode-nf
+  name: GCodeNF
+  category: Typography · Nerd Font
+  description: A terminal-focused Nerd Font patch of Google Sans Code, with four monospaced styles.
+  cover: /assets/img/projects/gcode-nf.webp
+  alt: A type specimen with large monospaced characters and a Git prompt.
+  source: https://github.com/the0cp/GCodeNF
+
+- id: easyre
+  name: EasyRe
+  category: JavaScript · VS Code extension
+  description: Insert common regex patterns from the Command Palette and visualize expressions with Regulex.
+  cover: /assets/img/projects/easyre.webp
+  alt: An illustrative date string beside its regular expression.
+  source: https://github.com/the0cp/easyre
+
+- id: objection
+  name: Objection!
+  category: Kotlin · Android
+  description: An Ace Attorney fan app that uses your phone's accelerometer to trigger a voice line when you knock on the table.
+  cover: /assets/img/projects/objection.webp
+  alt: The original Objection splash on an illustrated Android phone.
+  source: https://github.com/the0cp/objection
+
+- id: desktop-lemuen
+  name: Desktop Lemuen
+  category: Godot · Windows
+  description: An Arknights fan-made desktop pet with a transparent window, draggable animations, and click-through outside the character.
+  cover: /assets/img/projects/desktop-lemuen.webp
+  alt: Lemuen's Spine animation frame in front of desktop windows and above the taskbar.
+  source: https://github.com/the0cp/desktop-lemuen
 
 - id: aseprite-auto
   name: Aseprite Auto

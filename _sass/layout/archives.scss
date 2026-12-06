@@ -138,6 +138,43 @@
 
     ul {
       letter-spacing: 0;
+
+      li {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1.4rem 2rem minmax(0, 1fr);
+        column-gap: 0.5rem;
+        align-items: baseline;
+        padding-block: 0.55rem;
+        overflow: visible;
+        line-height: 1.45;
+        white-space: normal;
+
+        &::before {
+          position: absolute;
+          height: 100%;
+        }
+      }
+
+      &:last-child li:last-child::before {
+        height: 1.35rem;
+      }
+    }
+
+    .date {
+      right: auto;
+    }
+
+    a {
+      position: static;
+      margin-left: 1.25rem;
+      overflow-wrap: anywhere;
+
+      &::before {
+        position: absolute;
+        top: 1.1rem;
+        left: 75px;
+      }
     }
   }
 }

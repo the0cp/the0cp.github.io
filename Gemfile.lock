@@ -1,7 +1,9 @@
-PATH
-  remote: .
+GIT
+  remote: https://github.com/the0cp/jekyll-theme-endpaper.git
+  revision: c9081ee3ef613ad009643eef16987373b7d31450
+  tag: v0.1.0
   specs:
-    jekyll-theme-chirpy (7.1.1)
+    jekyll-theme-endpaper (0.1.0)
       jekyll (~> 4.3)
       jekyll-archives (~> 2.2)
       jekyll-include-cache (~> 0.2)
@@ -142,7 +144,7 @@ PLATFORMS
 
 DEPENDENCIES
   html-proofer (~> 5.0)
-  jekyll-theme-chirpy!
+  jekyll-theme-endpaper!
   tzinfo (>= 1, < 3)
   tzinfo-data
   wdm (~> 0.2.0)

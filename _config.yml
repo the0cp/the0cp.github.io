@@ -1,7 +1,7 @@
 # The Site Configuration
 
 # Import the theme
-theme: jekyll-theme-chirpy
+theme: jekyll-theme-endpaper
 
 # The language of the webpage › http://www.lingoes.net/en/translator/langcode.htm
 # If it has the same name as one of the files in folder `_data/locales`, the layout language will also be changed,
@@ -99,6 +99,9 @@ theme_mode: dark
 
 # the avatar on sidebar, support local or CORS resources
 avatar: "avatar.jpg"
+
+cookieyes_script_url: "https://cdn-cookieyes.com/client_data/4a234529adfe7f29612c0be5/script.js"
+llms_txt: "/llms.txt"
 
 # The URL of the site-wide social preview image used in SEO `og:image` meta tag.
 # It can be overridden by a customized `page.image` in front matter.

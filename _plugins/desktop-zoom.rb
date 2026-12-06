@@ -38,7 +38,7 @@ module ChirpyDesktopZoom
 end
 
 Jekyll::Hooks.register :pages, :post_render do |page|
-  next unless page.path.tr("\\", "/") == "assets/css/jekyll-theme-chirpy.scss"
+  next unless page.path.tr("\\", "/") == "assets/css/#{page.site.config.fetch('theme')}.scss"
 
   page.output = ChirpyDesktopZoom.apply(page.output)
 end

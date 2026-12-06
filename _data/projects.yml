@@ -31,6 +31,14 @@
   alt: An illustration of MIDI chords, bass notes, and velocities in a piano roll.
   source: https://github.com/the0cp/beatflow-skill
 
+- id: aseprite-auto
+  name: Aseprite Auto
+  category: GitHub Actions · Build automation
+  description: A build workflow that packages upstream Aseprite releases for Windows, Linux, and macOS.
+  cover: /assets/img/projects/aseprite-auto.svg
+  alt: A release build split into Windows, Linux, and macOS jobs above a pixel-art strip.
+  source: https://github.com/the0cp/aseprite-auto
+
 - id: gcode-nf
   name: GCodeNF
   category: Typography · Nerd Font
@@ -62,11 +70,3 @@
   cover: /assets/img/projects/desktop-lemuen.webp
   alt: Lemuen's Spine animation frame in front of desktop windows and above the taskbar.
   source: https://github.com/the0cp/desktop-lemuen
-
-- id: aseprite-auto
-  name: Aseprite Auto
-  category: GitHub Actions · Build automation
-  description: A build workflow that packages upstream Aseprite releases for Windows, Linux, and macOS.
-  cover: /assets/img/projects/aseprite-auto.svg
-  alt: A release build split into Windows, Linux, and macOS jobs above a pixel-art strip.
-  source: https://github.com/the0cp/aseprite-auto

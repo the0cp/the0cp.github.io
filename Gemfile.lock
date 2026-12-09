@@ -1,9 +1,9 @@
 GIT
   remote: https://github.com/the0cp/jekyll-theme-endpaper.git
-  revision: c9081ee3ef613ad009643eef16987373b7d31450
-  tag: v0.1.0
+  revision: bd54c607167c5fbb5d19c1735cbb5f30860b2f95
+  tag: v0.1.1
   specs:
-    jekyll-theme-endpaper (0.1.0)
+    jekyll-theme-endpaper (0.1.1)
       jekyll (~> 4.3)
       jekyll-archives (~> 2.2)
       jekyll-include-cache (~> 0.2)

@@ -4,6 +4,7 @@ tag: [Pentest, Linux]
 categories: [Pentest]
 image:
   path: /assets/img/blog/arp-spoofing/arpspoofing.jpg
+  alt: A router, a switch, and three connected computers with padlock icons.
   lqip: /assets/img/placeholder.webp
 description: ARP spoofing is a type of attack in which a malicious actor sends falsified ARP messages over a local area network. We use Kali/Parrot Linux to make a simple ARP Spoofing.
 author: the0cp
@@ -15,7 +16,7 @@ author: the0cp
 
 ## How ARP works?
 
-![arp](/assets/img/blog/arp-spoofing/arp.png)
+![arp](/assets/img/blog/arp-spoofing/arp.png){: width="493" height="348"}
 
 When a new device is joined into a LAN,  it is assigned a unique IP address to use for identification and communication. When an incoming packet destined for a host machine on a particular LAN arrives at a gateway, the gateway asks the ARP program to find a MAC address that matches the IP address. A table called the ARP cache maintains a record of each IP  address and its corresponding MAC address.
 
@@ -36,7 +37,7 @@ There are two types of ARP Spoofing:
 * Disconnect other devices' network connections
 * Hijack the traffic of other devices and gateways in the LAN to obtain sensitive information like password, browsing images and so on
 
-![arpspoofing](/assets/img/blog/arp-spoofing/spoofing.png)
+![arpspoofing](/assets/img/blog/arp-spoofing/spoofing.png){: width="866" height="513"}
 
 ## ARP Spoofing Tutorial
 
@@ -138,7 +139,7 @@ To be honest, it's not hard to prevent ARP Spoofing, but many people don't do li
 
 ### #1. Rely on Virtual Private Networks(VPN)
 
-![vpn](/assets/img/blog/arp-spoofing/VPN.jpg)
+![vpn](/assets/img/blog/arp-spoofing/VPN.jpg){: width="2696" height="1517"}
 
 One way to prevent ARP spoofing from happening in the first place is  to rely on Virtual Private Networks(VPN). When you connect to the internet, you typically first connect to an Internet Service Provider(ISP) in order to connect to another website. However, when you use a VPN, you’re using an encrypted tunnel that largely blocks your activity from ARP spoofing hackers. Both the method by which you’re conducting the online activity and the data that goes through it is encrypted.
 
@@ -152,9 +153,9 @@ A third-party tool like `XArp` can help detect if you are being attacked by ARP 
 
 Some third-party tools:
 
-* [***Arpwatch***](/assets/img/blog/arp-spoofing/http://ee.lbl.gov/): If the cross-platform open-source tool `Arpwatch` is integrated into a  local IPv4 network, it continuously records all ARP activities in the  LAN. All inbound ARP packets are taken by the program along with  accompanying address information and stored in a central database. If  older entries are found that don’t match the data currently being sent,  the program sends an email warning to the administrator. The procedure  is effective, but is only suitable for networks with static IP  addresses. If LAN IPs are distributed dynamically over a DHCP server,  any change in the IP/MAC mapping results in a false alarm.
-* [***ARP-Guard***](/assets/img/blog/arp-spoofing/https://www.isl.de/en/arp-guard/product.html): `ARP-Guard` from the company ISL also monitors the internal network and relies on two different sensors. The LAN sensor works similarly to `Arpwatch`, analyzing inbound data packets and sounding an alarm in case of any discrepancies. The sensor management architecture of the software also has an SNMP sensor, which uses the Simple Network Management Protocol(SNMP) to access devices connected to the LAN and read out their ARP tables. In this way, not only are ARP attacks localized and warded off; the integrated address management also allows administrators to detect unwanted devices and prevent them from accessing the network.
-* [***XArp***](/assets/img/blog/arp-spoofing/http://www.xarp.net): The `XArp` software relies on both active and passive modules to protect a network from ARP spoofing. The passive modules analyze ARP packets that are sent on the network, and match the accompanying address assignment with older entries. If discrepancies are noticed, the program alarm sounds. The control mechanism is based on statistical analyses and checks the network traffic on the basis on of various patterns which, according to developers, indicate ARP attacks. The sensitivity of this traffic filter can be adjusted gradually. The active modules of the software send their own packets into the network, in order to validate the ARP tables of the accessible devices and to fill them with valid entries.
+* [***Arpwatch***](https://ee.lbl.gov/): If the cross-platform open-source tool `Arpwatch` is integrated into a  local IPv4 network, it continuously records all ARP activities in the  LAN. All inbound ARP packets are taken by the program along with  accompanying address information and stored in a central database. If  older entries are found that don’t match the data currently being sent,  the program sends an email warning to the administrator. The procedure  is effective, but is only suitable for networks with static IP  addresses. If LAN IPs are distributed dynamically over a DHCP server,  any change in the IP/MAC mapping results in a false alarm.
+* [***ARP-Guard***](https://www.arp-guard.com/en/cybersecurity-solutions/arp-guard): `ARP-Guard` from the company ISL also monitors the internal network and relies on two different sensors. The LAN sensor works similarly to `Arpwatch`, analyzing inbound data packets and sounding an alarm in case of any discrepancies. The sensor management architecture of the software also has an SNMP sensor, which uses the Simple Network Management Protocol(SNMP) to access devices connected to the LAN and read out their ARP tables. In this way, not only are ARP attacks localized and warded off; the integrated address management also allows administrators to detect unwanted devices and prevent them from accessing the network.
+* [***XArp***](https://impulsec.com/firewall-software/xarp/): The `XArp` software relies on both active and passive modules to protect a network from ARP spoofing. The passive modules analyze ARP packets that are sent on the network, and match the accompanying address assignment with older entries. If discrepancies are noticed, the program alarm sounds. The control mechanism is based on statistical analyses and checks the network traffic on the basis on of various patterns which, according to developers, indicate ARP attacks. The sensitivity of this traffic filter can be adjusted gradually. The active modules of the software send their own packets into the network, in order to validate the ARP tables of the accessible devices and to fill them with valid entries.
 
 ### #3.MAC Address Binding
 

@@ -3,6 +3,7 @@ title: "I Removed the CPU from the LLM Decode Loop. It Didn't Make It Faster."
 author: the0cp
 tags: [LLM, CUDA, Benchmarking]
 categories: [Engineering]
+show_image_caption: true
 image:
   path: /assets/img/blog/gpu-first/cover.jpg
   thumbnail: /assets/img/blog/gpu-first/card.webp
@@ -45,7 +46,7 @@ for (int step = 0; step < steps; ++step) {
 
 Across the 16 combinations of prompt and output length, WHILE ranged from **0.41% slower to 0.53% faster** than asynchronous replay. In the 64-token case, the replay submissions used about **169 µs** of process CPU time, compared with **62 µs** for the WHILE submission. The whole decode took about **431 ms**. In the replay runs, the next step was already queued while the GPU was still executing the current one.
 
-![Fixed-work decoding throughput across prompt lengths and execution modes](/assets/img/blog/gpu-first/decode-throughput.png)
+![Fixed-work decoding throughput across prompt lengths and execution modes](/assets/img/blog/gpu-first/decode-throughput.png){: width="1615" height="1156"}
 _The asynchronous replay and WHILE curves nearly overlap across the fixed-work matrix._
 
 I also paused the submitting process with `SIGSTOP` after it queued its work. Both the WHILE job and the prequeued replay completed during the pause in three trials each. The submitting process could stay asleep once the GPU had its work.
@@ -83,7 +84,7 @@ For the arithmetic prompt, the visible token arrived at **6.79 ms** with IF Repl
 
 The next job in the same slot still waited for that queue. In the three early-EOS cases with a 256-token budget, the median interval from the final token commit to the next job's start was **1.05–1.10 ms** with IF Replay and **8–9 µs** with WHILE. With a 64-token budget, the savings fell to **0.11–0.28 ms**. When the job used the full budget, the gap was about **9 µs** in both modes.
 
-![Last visible token latency and time to reuse the same GPU slot at a budget of 256 tokens](/assets/img/blog/gpu-first/streaming.png)
+![Last visible token latency and time to reuse the same GPU slot at a budget of 256 tokens](/assets/img/blog/gpu-first/streaming.png){: width="1785" height="696"}
 _The left panel measures arrival at a local reader. The right panel measures the same-slot handoff with a GPU clock._
 
 ## What stayed on the critical path?

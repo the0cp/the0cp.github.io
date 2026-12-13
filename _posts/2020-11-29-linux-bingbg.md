@@ -136,7 +136,7 @@ Development environment:
 
   ## Finally, how to set wallpapers...
 
-  ![Set Backgrounds](/assets/img/blog/linux-bingbg/appearance.png)
+  ![Set Backgrounds](/assets/img/blog/linux-bingbg/appearance.png){: width="751" height="199"}
 
   ​	I promise, I won't let you set backgrounds like that, you won't need to open your control center - Look and Feel - Appearance. We use ***`gsettings`***.
 

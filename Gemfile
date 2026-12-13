@@ -4,7 +4,7 @@ source "https://rubygems.org"
 
 gem "jekyll-theme-endpaper",
     git: "https://github.com/the0cp/jekyll-theme-endpaper.git",
-    tag: "v0.1.1"
+    tag: "v0.1.2"
 
 gem "html-proofer", "~> 5.0", group: :test
 

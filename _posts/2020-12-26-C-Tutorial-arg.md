@@ -4,6 +4,7 @@ tags: [C/C++, Linux]
 categories: [C/C++]
 image: 
     path: /assets/img/blog/C-Tutorial-arg/c.png
+    alt: The letter C enclosed in curly braces.
     lqip: /assets/img/placeholder.webp
 description: When executing the program, you can pass values to the C program from the command line. These values are called command line arguments... 
 author: the0cp

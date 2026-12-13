@@ -6,6 +6,7 @@ categories: [Java]
 math: true
 image:
   path: /assets/img/blog/skiplist-java/skiplist.webp
+  alt: A skip list with several levels of forward links between ordered keys.
   lqip: /assets/img/placeholder.webp
 description: >
     Skiplist is linked list with layers. The implementation of a skiplist is quite easier than trees. It is a K-V Database based on SkipList written in Java.
@@ -19,7 +20,7 @@ Skiplist is linked list with layers. The taller layer the fewer the node is. It 
 
 The implementation of a skiplist is quite easier than trees. Red-Black, AVL, sub-trees — seems a pain. The index layer above has half of the data in and the layer above has half of that, and so on in a ideal situation. The design of the levels of index is based on "*flipping coins*": if the result is "face", rise the level. Therefore, from `level 0` there are $\frac{1}{2}$ of chance nodes goes to `level 1`, $\frac{1}{4}$ chance `level 2`, $\frac{1}{8}$ chance `level 3` so far and so on. If we were searching for a node we would start at the top level.
 
-![skiplist](/assets/img/blog/skiplist-java/skiplist.svg)
+![skiplist](/assets/img/blog/skiplist-java/skiplist.svg){: width="767" height="297"}
 
 ### Node
 
@@ -88,7 +89,7 @@ private int curLevel;
 private int nodeCnt;
 ```
 
-### Search
+### Search  {#skiplist-search}
 
 To find a key, we start at the highest level of the list. Move forward with `forward` array in the current level until the next key is greater than or eqaul to the target. Then, drop down to a lower level and repeat the moving forward operation until you reach the 0 level.
 

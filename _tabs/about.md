@@ -1,6 +1,7 @@
 ---
 # the default layout is 'page'
 icon: fas fa-info-circle
+description: About Theodore Cooper, the developer behind the0cp and the Cieto interpreter.
 order: 5
 ---
 

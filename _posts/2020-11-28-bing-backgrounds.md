@@ -4,11 +4,10 @@ author: the0cp
 date: 2020-11-28 11:33:00
 image:
   path: /assets/img/blog/bing-backgrounds/BBG.jpg
+  alt: A laptop displaying a Bing landscape wallpaper.
 categories: [Qt]
 tags: [C/C++, Qt, Windows]
 pin: false
-math: true
-mermaid: true
 description: Get Bing Wallpaper. It's a program written by C++, it will automatically download and set wallpaper for you!
 comments: true
 ---

@@ -1,0 +1,24 @@
+{% assign chapters = page.chapter_nav.chapters %}
+<nav class="chapter-nav" aria-label="{{ page.chapter.series | escape }}">
+  <details{% if chapters.size == 1 %} class="mb-3"{% endif %}>
+    <summary>
+      <span><i class="fas fa-book-open" aria-hidden="true"></i> Chapter {{ page.chapter_nav.position }} of {{ chapters.size }}</span>
+      <span>All chapters <i class="fas fa-chevron-down" aria-hidden="true"></i></span>
+      <progress value="{{ page.chapter_nav.position }}" max="{{ chapters.size }}" aria-label="Chapter progress"></progress>
+    </summary>
+    {% unless page.title contains page.chapter.series %}
+      <strong class="d-block mt-3">{{ page.chapter.series | escape }}</strong>
+    {% endunless %}
+    <ol>
+      {% for chapter in chapters %}
+        <li>
+          <a href="{{ chapter.url | relative_url }}" data-section-link
+            {% if forloop.index == page.chapter_nav.position %}aria-current="page"{% endif %}>
+            <span>{{ forloop.index }}</span>{{ chapter.title | escape }}
+          </a>
+        </li>
+      {% endfor %}
+    </ol>
+  </details>
+  {% include chapter-links.html %}
+</nav>

@@ -3,14 +3,26 @@
 require "nokogiri"
 
 root, baseurl = ARGV
-chapters = Dir.glob("#{root}#{baseurl}/posts/lang-p*/index.html")
-abort "No interpreter chapters found" if chapters.empty?
+series = {}
+pages = []
 
-urls = (1..chapters.size).map { |number| "#{baseurl}/posts/lang-p#{number}/" }
-urls.each_with_index do |url, index|
-  page = Nokogiri::HTML(File.read("#{root}#{url}index.html"))
-  links = page.css("main .chapter-nav ol a")
-  abort "Incorrect chapter list at #{url}" unless links.map { |link| link["href"] } == urls
+Dir.glob("#{root}#{baseurl}/**/*.html").each do |path|
+  html = File.read(path)
+  next unless html.include?('class="chapter-nav"')
+
+  page = Nokogiri::HTML(html)
+  url = path.delete_prefix(root).delete_suffix("index.html")
+  nav = page.at_css("main .chapter-nav")
+  abort "Missing chapter list at #{url}" unless nav
+
+  name = nav["aria-label"]
+  urls = nav.css("ol a").map { |link| link["href"] }
+  series[name] ||= urls
+  abort "Inconsistent chapter list at #{url}" unless series[name] == urls
+  index = urls.index(url)
+  abort "Missing chapter at #{url}" unless index
+  pages << url
+
   current = page.css('main .chapter-nav a[aria-current="page"]')
   abort "Incorrect current chapter at #{url}" unless current.map { |link| link["href"] } == [url]
 
@@ -26,4 +38,7 @@ urls.each_with_index do |url, index|
   end
 end
 
-puts "Checked chapter navigation on #{urls.size} pages."
+abort "Missing chapter navigation" if pages.empty?
+abort "Missing or duplicated chapters" unless series.values.flatten.sort == pages.sort
+
+puts "Checked chapter navigation on #{pages.size} pages in #{series.size} series."

@@ -1,15 +1,13 @@
-{% assign chapters = site.data.cieto_chapters %}
-{% if page.cieto_chapter > 1 %}
-  {% assign previous_index = page.cieto_chapter | minus: 2 %}
-  {% assign previous = chapters[previous_index] %}
+{% assign previous = page.chapter_nav.previous %}
+{% assign next = page.chapter_nav.next %}
+{% if previous %}
   <a class="chapter-prev" href="{{ previous.url | relative_url }}" data-section-link
     aria-label="Previous chapter, {{ previous.title | escape }}">
     <i class="fas fa-arrow-left" aria-hidden="true"></i> Previous
     {% if include.titles %}<span>{{ previous.title | escape }}</span>{% endif %}
   </a>
 {% endif %}
-{% if page.cieto_chapter < chapters.size %}
-  {% assign next = chapters[page.cieto_chapter] %}
+{% if next %}
   <a class="chapter-next" href="{{ next.url | relative_url }}" data-section-link
     aria-label="Next chapter, {{ next.title | escape }}">
     Next <i class="fas fa-arrow-right" aria-hidden="true"></i>

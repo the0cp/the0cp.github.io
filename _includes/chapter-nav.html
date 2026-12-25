@@ -1,0 +1,7 @@
+{% if page.cieto_chapter %}
+  <nav class="chapter-nav" aria-label="Chapter navigation">
+    {% include chapter-links.html titles=true %}
+  </nav>
+{% else %}
+  {% include post-nav.html lang=include.lang %}
+{% endif %}

@@ -1,0 +1,8 @@
+{% if page.image == nil and site.social_preview_image == '/assets/img/social-preview.jpg' %}
+  {% assign preview_alt = 'the0cp alongside a green-haired character grilling a circuit board.' %}
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ preview_alt }}">
+  <meta name="twitter:image:alt" content="{{ preview_alt }}">
+{% endif %}

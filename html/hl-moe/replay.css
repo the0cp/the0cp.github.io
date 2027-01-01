@@ -1,0 +1,222 @@
+moe-replay {
+  display: block;
+  isolation: isolate;
+  margin: 1.75rem 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The theme's floating button can cover the rightmost column at browser zoom. */
+body:has(moe-replay.in-view) #back-to-top {
+  visibility: hidden;
+  opacity: 0;
+}
+
+moe-replay .update { --ink: #59668e; }
+moe-replay .forecast { --ink: #8072d2; }
+moe-replay .keep { --ink: #29978c; }
+moe-replay .upload { --ink: #e6ac48; }
+moe-replay .prefetch { --ink: #d96c4a; }
+
+moe-replay .series {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .2rem clamp(.55rem, 3vw, 2rem);
+  font-size: clamp(.73rem, 2.9vw, .94rem);
+}
+
+moe-replay .series span::before {
+  content: "";
+  display: inline-block;
+  width: .72em;
+  height: .72em;
+  margin-right: .35em;
+  background: var(--ink);
+}
+
+moe-replay .history-plot {
+  --plot-height: clamp(9rem, 25vw, 12rem);
+  position: relative;
+  margin: 1.25rem .65rem 0 2.8rem;
+  color: var(--text-muted-highlight-color);
+  font-size: .78rem;
+}
+
+moe-replay .ticks {
+  position: absolute;
+  right: calc(100% + .5rem);
+  height: var(--plot-height);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  line-height: 0;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* The simplified policy sits apart from the 74 generations of the search. */
+moe-replay .policies,
+moe-replay .generations {
+  display: grid;
+  grid-template-columns: repeat(74, minmax(0, 1fr)) 1.4rem 1.25rem;
+}
+
+moe-replay .policies {
+  height: var(--plot-height);
+  touch-action: pan-y pinch-zoom;
+  background: linear-gradient(var(--main-border-color) 1px, transparent 1px) 0 0 / 100% 25%;
+  border-bottom: 1px solid var(--main-border-color);
+}
+
+moe-replay .policies button {
+  display: flex;
+  flex-direction: column-reverse;
+  position: relative;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-right: 1px solid var(--main-bg);
+  background: transparent;
+}
+
+moe-replay .policies span {
+  background: var(--ink);
+}
+
+moe-replay .policies button:last-child {
+  grid-column: -2;
+}
+
+moe-replay .policies button:last-child::before {
+  content: "";
+  position: absolute;
+  left: -.7rem;
+  inset-block: 0;
+  border-left: 1px dashed var(--text-muted-color);
+}
+
+moe-replay .policies button:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  outline: 1px solid var(--heading-color);
+  z-index: 1;
+}
+
+moe-replay .policies button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  top: -.6rem;
+  left: 50%;
+  transform: translateX(-50%);
+  border: .3rem solid transparent;
+  border-top-color: var(--heading-color);
+}
+
+moe-replay .generations span {
+  grid-row: 1;
+  justify-self: center;
+  margin-top: .2rem;
+}
+
+moe-replay figcaption {
+  text-align: center;
+  margin: .65rem 0 1rem;
+  color: var(--text-muted-highlight-color);
+  font-size: .92rem;
+}
+
+moe-replay figcaption button,
+moe-replay select {
+  background: transparent;
+  color: var(--link-color);
+  font: inherit;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+moe-replay figcaption button {
+  border-bottom: 1px solid var(--link-underline-color);
+}
+
+moe-replay figcaption span {
+  white-space: nowrap;
+}
+
+moe-replay select option {
+  background: var(--main-bg);
+}
+
+moe-replay table {
+  width: 100%;
+}
+
+moe-replay .table-wrapper table tr > :is(th, td) {
+  text-align: right;
+  padding: .3rem .65rem;
+  font-size: .94rem;
+}
+
+moe-replay .table-wrapper table tr > th:first-child {
+  text-align: left;
+}
+
+moe-replay tbody th {
+  font-weight: normal;
+}
+
+moe-replay summary {
+  color: var(--link-color);
+  cursor: pointer;
+}
+
+moe-replay .policy-code {
+  margin-top: .6rem;
+  padding: 1rem;
+  color: var(--code-color);
+  background: var(--highlight-bg-color);
+  border-radius: .5rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+
+moe-replay .policy-code :is(strong, del, ins) {
+  display: block;
+  text-decoration: none;
+}
+
+moe-replay .policy-code strong:not(:first-child) {
+  margin-top: .75rem;
+}
+
+moe-replay .policy-code :is(del, ins) {
+  padding-left: 2ch;
+  text-indent: -2ch;
+}
+
+moe-replay .policy-code del { color: var(--text-muted-color); }
+moe-replay .policy-code ins { color: var(--link-color); }
+
+@media (max-width: 520px) {
+  moe-replay .series {
+    justify-content: space-between;
+    font-size: clamp(.68rem, 3.6vw, .86rem);
+    gap: .2rem;
+  }
+
+  moe-replay .series span::before {
+    display: block;
+    width: 100%;
+    height: .23rem;
+    margin: 0 0 .15rem;
+  }
+
+  moe-replay .table-wrapper table tr > :is(th, td) {
+    padding: .25rem .12rem;
+    font-size: clamp(.72rem, 3.3vw, .9rem);
+  }
+
+  moe-replay figcaption {
+    font-size: .86rem;
+    text-wrap: balance;
+  }
+}

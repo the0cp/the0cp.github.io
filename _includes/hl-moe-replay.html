@@ -1,0 +1,38 @@
+<div id="policy-history">
+  <link rel="stylesheet" href="{{ '/html/hl-moe/replay.css' | relative_url }}" data-section-asset>
+  <script type="module" src="{{ '/html/hl-moe/replay.js' | relative_url }}" data-section-asset></script>
+  <moe-replay data-src="{{ '/html/hl-moe/lineage.json' | relative_url }}">
+    <div class="static-plot">
+      <img src="/assets/img/blog/hl-moe/lineage.webp" alt="Sizes of the five expressions over 74 generations and in the simplified program">
+    </div>
+    <div class="comparison" hidden>
+      <figure>
+        <div class="series" aria-hidden="true"></div>
+        <div class="history-plot">
+          <div class="ticks" aria-hidden="true"><span>100 B</span><span>75</span><span>50</span><span>25</span><span>0</span></div>
+          <div class="policies" role="group" aria-label="Select a policy. Use the left and right arrow keys for adjacent programs."></div>
+          <div class="generations" aria-hidden="true"></div>
+        </div>
+        <figcaption>Select a bar or jump to <span><button type="button" data-step="65">retention</button>,</span> <button type="button" data-step="73">prefetching</button> or <span><button type="button" data-step="75">simplification</button>.</span></figcaption>
+      </figure>
+      <table aria-label="Previous and selected policy on the same six prompts">
+        <thead><tr>
+          <th scope="col">
+            <select aria-label="Expert cache size">
+              <option value="cap12">12 GiB cache</option>
+              <option value="cap5">5 GiB cache</option>
+            </select>
+          </th>
+          <th scope="col" data-before></th>
+          <th scope="col" data-after></th>
+          <th scope="col">Change</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+      <details>
+        <summary>Compare expressions</summary>
+        <pre class="policy-code"><code></code></pre>
+      </details>
+    </div>
+  </moe-replay>
+</div>
